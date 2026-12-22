@@ -1,6 +1,6 @@
 import React from "react";
 
-const InternsCardList = ({ interns, onEdit, onDelete }) => {
+const InternsCardList = ({ interns, onEdit }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {interns.map((intern, index) => (
@@ -19,12 +19,6 @@ const InternsCardList = ({ interns, onEdit, onDelete }) => {
                 className="btn btn-sm btn-primary"
               >
                 Ред.
-              </button>
-              <button
-                onClick={() => onDelete(intern._id)}
-                className="btn btn-sm btn-error"
-              >
-                Удл.
               </button>
             </div>
           </div>
