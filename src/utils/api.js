@@ -122,17 +122,6 @@ export const api = {
       }
       return response.json();
     },
-    delete: async (id) => {
-      const response = await fetch(`${API_BASE_URL}/interns/${id}`, {
-        method: "DELETE",
-        headers: getAuthHeaders(),
-      });
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || `HTTP error! status: ${response.status}`);
-      }
-      return response.status === 204 ? {} : await response.json();
-    },
     resetPassword: async (id) => {
       const response = await fetch(`${API_BASE_URL}/interns/${id}/reset-password`, {
         method: "POST",

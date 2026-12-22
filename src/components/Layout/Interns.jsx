@@ -136,15 +136,6 @@ const Interns = () => {
     }
   };
 
-  const handleDelete = async (id) => {
-    try {
-      await api.interns.delete(id);
-      await refreshInterns();
-    } catch (err) {
-      setError(err.message || "Ошибка при удалении стажёра");
-    }
-  };
-
   // ── Derived stats ────────────────────────────────────────────────────────────
   const filteredStats = useMemo(
     () => (selectedBranch === "all" ? stats : stats.filter((s) => s.branchId === selectedBranch)),
@@ -258,7 +249,6 @@ const Interns = () => {
         mentors={mentors}
         rules={rules}
         onEdit={(intern) => { setSelectedIntern(intern); setShowFormModal(true); }}
-        onDelete={handleDelete}
         onViolations={(intern) => { setSelectedIntern(intern); setShowViolationsModal(true); }}
         refresh={refreshInterns}
       />

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
-  Trash2, Edit, ArrowUpCircle, History, Gift, Crown,
+  Edit, ArrowUpCircle, History, Gift, Crown,
   Unlock, Lock, MoreVertical, AlertTriangle, X, Search, Download,
   KeyRound, Copy, Check, CheckCircle, RefreshCw,
   Snowflake, Archive, Zap, ShieldCheck, Flame,
@@ -45,7 +45,7 @@ const SPHERE_LABELS = {
 const GRADE_OPTIONS = ["junior", "strongJunior", "middle", "strongMiddle", "senior"];
 
 // ─── Main Component ───────────────────────────────────────────────────────────
-const InternsTable = ({ interns: internsProp, onEdit, onDelete, onViolations, refresh }) => {
+const InternsTable = ({ interns: internsProp, onEdit, onViolations, refresh }) => {
   const interns = Array.isArray(internsProp) ? internsProp : [];
   // Filters
   const [searchTerm, setSearchTerm] = useState("");
@@ -60,7 +60,6 @@ const InternsTable = ({ interns: internsProp, onEdit, onDelete, onViolations, re
   const menuRef = useRef(null);
 
   // Modals
-  const [showDeleteModal, setShowDeleteModal] = useState(null);
   const [showUpgradeModal, setShowUpgradeModal] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState("strongJunior");
   const [upgradeWithConcession, setUpgradeWithConcession] = useState(false);
@@ -794,13 +793,6 @@ const InternsTable = ({ interns: internsProp, onEdit, onDelete, onViolations, re
                                 >
                                   <Archive className="w-4 h-4 text-slate-500" /> Архивировать
                                 </button>
-                                <div className="my-1 border-t border-slate-100" />
-                                <button
-                                  onClick={() => { setShowDeleteModal(intern._id); setOpenMenu(null); }}
-                                  className="w-full flex items-center gap-2.5 px-3 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
-                                >
-                                  <Trash2 className="w-4 h-4" /> Удалить
-                                </button>
                               </div>
                             )}
                           </div>
@@ -1026,33 +1018,6 @@ const InternsTable = ({ interns: internsProp, onEdit, onDelete, onViolations, re
                   Сбросить пароль
                 </button>
               </div>
-            </div>
-          </div>
-        </Modal>
-      )}
-
-      {/* ── Delete Modal ─────────────────────────────────────────────────────── */}
-      {showDeleteModal && (
-        <Modal onClose={() => setShowDeleteModal(null)} maxWidth="max-w-sm">
-          <div className="p-6 text-center">
-            <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Trash2 className="w-6 h-6 text-red-500" />
-            </div>
-            <h3 className="font-bold text-lg text-slate-900 mb-1">Удалить стажёра?</h3>
-            <p className="text-sm text-slate-500 mb-6">Это действие нельзя отменить</p>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setShowDeleteModal(null)}
-                className="flex-1 px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
-              >
-                Отмена
-              </button>
-              <button
-                onClick={() => { onDelete(showDeleteModal); setShowDeleteModal(null); }}
-                className="flex-1 px-4 py-2.5 text-sm font-medium bg-red-500 hover:bg-red-600 text-white rounded-xl transition-colors"
-              >
-                Удалить
-              </button>
             </div>
           </div>
         </Modal>
